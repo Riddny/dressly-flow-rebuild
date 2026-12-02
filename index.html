@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
+<title>Growth Audit — Dressly</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  /* ---- Dressly, extracted from their live screens ---- */
+  --dr-bg:#FFFFFF; --dr-card:#FFFFFF; --dr-line:#E4E4E6; --dr-soft:#F3F4F6; --dr-photo:#DFE3E8;
+  --dr-ink:#111111; --dr-txt:#3A3A3C; --dr-muted:#6E6E73; --dr-sel:#1C1C1C; --dr-sel-ink:#FFFFFF;
+  --dr-prog:#E9E9EB; --dr-yellow:#FFD338; --dr-link:#1F7AE0;
+  --dr-pay:#2A2A2C; --dr-pay2:#3A3A3C; --dr-sheet:#F2F2F4;
+  --r-ctl:16px; --r-media:20px;
+  /* ---- the report shell, in Dressly's own palette ---- */
+  --bg:#FFFFFF; --bg2:#F4F5F7; --surf:#FFFFFF;
+  --hair:rgba(17,17,17,.09); --hair2:rgba(17,17,17,.16);
+  --ink:#111111; --ink2:#4A4A4D; --ink3:#8C8C91;
+  --accent:#1C1C1C; --accent-lift:#8A6500;
+  --panel:#FFFFFF; --panel-ink:#111111; --panel-muted:#66666B; --panel-line:#ECECEE;
+  --accent-ink:#7A5900;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+@media(max-width:700px){.wrap{padding:0 20px}}
+
+/* ============ top bar ============ */
+.nav{position:sticky;top:0;z-index:70;background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(160%);
+  border-bottom:1px solid var(--hair)}
+.nav-in{max-width:1080px;margin:0 auto;padding:0 32px;height:58px;display:flex;align-items:center;gap:18px}
+@media(max-width:700px){.nav-in{padding:0 20px;gap:12px}}
+.nav-brand{display:flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;letter-spacing:-.01em}
+.nav-brand .mk{width:26px;height:26px;flex:none;display:grid;place-items:center;border-radius:7px;
+  background:linear-gradient(160deg,#3A3A3C,#0C0C0C 70%);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.12)}
+.nav-brand .mk img{width:17px;height:17px;display:block}
+.nav-brand span{color:var(--ink2);font-weight:500}
+.nav-brand b{color:var(--ink);font-weight:600}
+.nav-links{margin-left:auto;display:flex;gap:2px;align-items:center}
+.nav-links button{padding:7px 14px;border-radius:8px;font-size:13px;font-weight:600;color:var(--ink3);transition:.16s}
+.nav-links button:hover{color:var(--ink)}
+.nav-links button.on{color:var(--ink);background:var(--bg2)}
+@media(max-width:640px){.nav-brand span{display:none}}
+
+.view{display:none}
+.view.on{display:block}
+
+/* ============ hero ============ */
+.hero{padding:104px 0 0;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-340px;left:50%;transform:translateX(-50%);
+  width:1100px;height:640px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,211,56,.22),transparent 72%)}
+.hero::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(40% 50% at 8% 20%,rgba(247,200,200,.30),transparent 70%),
+   radial-gradient(38% 45% at 92% 18%,rgba(223,227,232,.75),transparent 70%)}
+.hero>*{position:relative;z-index:1}
+.hero-mark{display:block;width:170px;height:auto;margin:0 auto 30px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent-lift);margin-bottom:26px}
+.hero h1{font-size:76px;line-height:.98;font-weight:700;letter-spacing:-.045em;margin:0 0 24px}
+@media(max-width:820px){.hero h1{font-size:50px}.hero{padding-top:70px}}
+.hero .lede{font-size:20px;line-height:1.5;font-weight:400;color:var(--ink2);max-width:600px;margin:0 auto;letter-spacing:-.012em}
+@media(max-width:820px){.hero .lede{font-size:17px}}
+.hero .meta{margin-top:30px;font-size:12.5px;color:var(--ink3);letter-spacing:.02em}
+.hero .meta b{color:var(--ink2);font-weight:600}
+
+.stats{display:flex;justify-content:center;gap:0;margin:70px auto 0;max-width:760px;
+  border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+.stat{flex:1;padding:26px 14px;text-align:center;border-left:1px solid var(--hair)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-size:26px;font-weight:700;letter-spacing:-.03em;color:var(--ink)}
+.stat span{display:block;font-size:11.5px;color:var(--ink3);margin-top:5px;line-height:1.35}
+@media(max-width:700px){.stat b{font-size:19px}.stat{padding:18px 8px}}
+
+.fb{max-width:760px;margin:0 auto;padding:30px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:26px;text-align:left}
+@media(max-width:700px){.fb{grid-template-columns:1fr;gap:20px;padding-top:24px}}
+.fb-k{grid-column:1/-1;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink3);text-align:center;margin-bottom:-6px}
+.fb-i{display:flex;gap:12px;align-items:flex-start}
+.fb-i .tick{width:18px;height:18px;flex:none;margin-top:3px;border-radius:50%;background:var(--dr-yellow);
+  display:grid;place-items:center}
+.fb-i .tick svg{width:10px;height:10px;stroke:#111;stroke-width:3;fill:none;
+  stroke-linecap:round;stroke-linejoin:round}
+.fb-i p{font-size:14px;line-height:1.55;color:var(--ink2);margin:0}
+.fb-i p b{color:var(--ink);font-weight:700}
+
+.sec{padding:96px 0}
+.sec-k{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink3);margin-bottom:18px}
+.sec h2{font-size:38px;line-height:1.14;font-weight:700;letter-spacing:-.035em;margin:0 0 20px;max-width:680px}
+@media(max-width:820px){.sec h2{font-size:29px}.sec{padding:64px 0}}
+.sec p.body{font-size:17px;line-height:1.66;color:var(--ink2);max-width:640px;margin:0 0 18px;letter-spacing:-.008em}
+.sec p.body b{color:var(--ink);font-weight:600}
+.rule{height:1px;background:var(--hair);margin:0}
+
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px;max-width:820px}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+.note{background:var(--bg2);border-radius:16px;padding:24px 26px}
+.note h4{font-size:15px;font-weight:700;letter-spacing:-.015em;margin:0 0 8px}
+.note p{font-size:14px;line-height:1.6;color:var(--ink2);margin:0}
+
+.ideas{display:flex;flex-direction:column;gap:0;margin-top:14px;border-top:1px solid var(--hair)}
+.idea{display:grid;grid-template-columns:52px 1fr 180px;gap:26px;align-items:start;
+  padding:30px 4px;border-bottom:1px solid var(--hair);text-align:left;width:100%;transition:.18s}
+.idea:hover{background:var(--bg2)}
+@media(max-width:780px){.idea{grid-template-columns:38px 1fr;gap:16px}}
+.idea .no{font-size:13px;font-weight:700;color:var(--ink3);padding-top:4px;letter-spacing:.02em}
+.idea h3{font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.024em;margin:0 0 7px}
+@media(max-width:820px){.idea h3{font-size:18px}}
+.idea p{font-size:14.5px;line-height:1.6;color:var(--ink2);margin:0;max-width:540px}
+.idea .out{text-align:right;padding-top:3px}
+@media(max-width:780px){.idea .out{grid-column:2;text-align:left;padding-top:12px}}
+.idea .out b{display:block;font-size:19px;font-weight:700;letter-spacing:-.025em;color:var(--accent-lift);white-space:nowrap}
+.idea .out span{display:block;font-size:10.5px;color:var(--ink3);margin-top:3px;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.idea .seeit{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-size:12.5px;
+  font-weight:600;color:var(--ink)}
+.idea .seeit svg{width:12px;height:12px}
+
+.band{background:var(--bg2);border-radius:28px;padding:40px 44px;margin-top:44px;
+  display:flex;align-items:center;gap:36px;flex-wrap:wrap}
+@media(max-width:700px){.band{padding:28px 24px;gap:22px}}
+.band .lab{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+.band .txt{flex:1;min-width:240px}
+.band .txt p{font-size:15.5px;line-height:1.6;color:var(--ink2);margin:0}
+.band .nums{display:flex;gap:34px}
+.band .nums div b{display:block;font-size:30px;font-weight:700;letter-spacing:-.035em;color:var(--accent-lift)}
+.band .nums div span{display:block;font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.04em;
+  text-transform:uppercase;font-weight:600}
+
+.cta-row{display:flex;justify-content:center;margin-top:52px;align-items:center;gap:22px;flex-wrap:wrap}
+.bigbtn{display:inline-flex;align-items:center;gap:9px;background:var(--accent);color:#fff;
+  font-size:15px;font-weight:700;letter-spacing:-.01em;padding:15px 26px;border-radius:30px;transition:.16s}
+.bigbtn:hover{filter:brightness(1.35)}
+.bigbtn svg{width:15px;height:15px}
+
+.foot{border-top:1px solid var(--hair);padding:36px 0 70px;font-size:12.5px;line-height:1.6;color:var(--ink3)}
+
+/* ============ prototype stage ============ */
+.stage{display:grid;grid-template-columns:minmax(440px,1fr) minmax(400px,470px);gap:0;
+  align-items:start;min-height:calc(100vh - 58px);background:var(--bg2)}
+@media(max-width:1080px){.stage{grid-template-columns:1fr}}
+.phonecol{padding:34px 24px 46px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.panelcol{border-left:1px solid var(--hair);background:var(--panel);color:var(--panel-ink);
+  min-height:calc(100vh - 58px);position:sticky;top:58px;max-height:calc(100vh - 58px);overflow-y:auto}
+@media(max-width:1080px){.panelcol{position:static;max-height:none;border-left:none;border-top:1px solid var(--hair)}}
+
+.phone{position:relative;width:390px;height:844px;flex:none;background:#000;border:11px solid #000;
+  border-radius:46px;box-shadow:0 0 0 1.5px #D4D4D8,0 34px 70px -22px rgba(17,17,17,.35)}
+.phone-in{position:absolute;inset:0;border-radius:36px;overflow:hidden;background:var(--dr-bg);color-scheme:only light}
+.island{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:30px;background:#000;
+  border-radius:16px;z-index:60;pointer-events:none}
+.sbar{position:absolute;top:0;left:0;right:0;height:50px;z-index:55;pointer-events:none;display:flex;
+  align-items:center;justify-content:space-between;padding:14px 28px 0 34px;font:600 15px/1 'Inter',sans-serif;color:#111;transition:color .3s}
+.sbar.light{color:#fff}
+.sbar .glyphs{display:flex;gap:5px;align-items:center}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;
+  border-radius:3px;background:#111;z-index:56;pointer-events:none;transition:background .3s}
+.homebar.light{background:rgba(255,255,255,.9)}
+.screenwrap{position:absolute;inset:0;overflow:hidden;background:var(--dr-bg)}
+
+/* ============ phone screens — Dressly's system, all prefixed scr-/dr- ============ */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--dr-bg);color:var(--dr-ink);
+  font-family:'Inter',-apple-system,sans-serif;
+  transform:translateX(100%);transition:transform .36s cubic-bezier(.32,.72,0,1);z-index:10;will-change:transform}
+.scr.is-active{transform:translateX(0);z-index:20}
+.scr.is-past{transform:translateX(-24%)}
+.scr.sheet{transform:translateY(100%)}
+.scr.sheet.is-active{transform:translateY(0);z-index:30}
+.scr.nofx{transition:none}
+.scr-top{flex:none;padding:50px 18px 0;position:relative;z-index:2}
+.scr-body{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 16px;scrollbar-width:none;position:relative;z-index:2}
+.scr-body::-webkit-scrollbar{display:none}
+.scr-foot{flex:none;padding:10px 16px 28px;position:relative;z-index:2}
+
+/* header: thin back chevron, section name, four-segment progress */
+.dr-nav{position:relative;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.dr-back{position:absolute;left:-4px;top:4px;width:40px;height:40px;display:grid;place-items:center;color:var(--dr-ink)}
+.dr-back svg{width:20px;height:20px}
+.dr-sect{font-size:14.5px;font-weight:400;color:var(--dr-ink);letter-spacing:-.005em;line-height:1}
+.dr-prog{display:flex;gap:4px}
+.dr-prog i{display:block;width:49px;height:4px;border-radius:2px;background:var(--dr-prog);overflow:hidden;position:relative}
+.dr-prog i b{position:absolute;left:0;top:0;bottom:0;background:var(--dr-sel);border-radius:2px}
+.dr-h{font-size:25px;line-height:1.34;font-weight:700;letter-spacing:-.012em;margin:18px 6px 0;text-align:center;color:var(--dr-ink)}
+.dr-sub{font-size:14px;line-height:1.45;color:var(--dr-muted);margin:8px 10px 0;text-align:center}
+
+/* option cards — their white card, black selected state, radio on the right */
+.dr-opts{display:flex;flex-direction:column;gap:12px;margin-top:30px;padding-bottom:16px}
+.dr-opt{display:flex;align-items:center;gap:14px;width:100%;min-height:74px;text-align:left;background:var(--dr-card);
+  border:1px solid var(--dr-line);border-radius:var(--r-ctl);padding:10px 20px 10px 24px;
+  font:400 16px/1.3 'Inter',sans-serif;color:var(--dr-ink);transition:background .16s,color .16s}
+.dr-opt .l{flex:1}
+.dr-opt.media{min-height:88px;padding-left:18px}
+.dr-opt.media .thumb{width:62px;height:84px;flex:none;display:block;object-fit:contain}
+.dr-opt .sw{width:31px;height:31px;flex:none;border-radius:50%;overflow:hidden;display:block}
+.dr-opt .sw img{width:100%;height:100%;display:block;transform:scale(1.06)}
+.dr-radio{width:23px;height:23px;flex:none;border-radius:50%;border:1px solid #D9D9DC;display:grid;place-items:center;transition:.16s}
+.dr-radio i{width:11px;height:11px;border-radius:50%;background:transparent}
+.dr-opt.on{background:var(--dr-sel);color:var(--dr-sel-ink);border-color:var(--dr-sel)}
+.dr-opt.on .dr-radio{border:1.5px solid #fff}
+.dr-opt.on .dr-radio i{background:#fff}
+
+/* image grid — their photo tiles with a white label row */
+.dr-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px;padding-bottom:16px}
+.dr-tile{display:block;width:100%;text-align:left;border:1px solid var(--dr-line);border-radius:var(--r-media);overflow:hidden;background:var(--dr-card);transition:.16s}
+.dr-tile .ph{display:block;aspect-ratio:364/362;background:var(--dr-photo);overflow:hidden}
+.dr-tile .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dr-tile .lr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 10px 12px 15px;font:400 15px/1.2 'Inter',sans-serif;color:var(--dr-ink)}
+.dr-tile.on{border-color:var(--dr-sel);box-shadow:0 0 0 1px var(--dr-sel)}
+.dr-tile.on .lr{background:var(--dr-sel);color:var(--dr-sel-ink)}
+.dr-tile.on .dr-radio{border:1.5px solid #fff}
+.dr-tile.on .dr-radio i{background:#fff}
+
+/* splash */
+.scr--splash{background:#2A2420}
+.dr-splbg{position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#2E2722 0%,#3A3029 46%,#2A231F 100%)}
+.dr-splbg img{position:absolute;left:0;top:0;width:100%;height:auto;display:block;
+  -webkit-mask-image:linear-gradient(180deg,#000 60%,transparent);mask-image:linear-gradient(180deg,#000 60%,transparent)}
+.dr-splbg::after{content:'';position:absolute;left:0;right:0;bottom:0;height:46%;
+  background:linear-gradient(180deg,transparent,rgba(20,16,13,.55))}
+.dr-bigd{width:150px;height:150px;display:block;opacity:.92;filter:drop-shadow(0 6px 24px rgba(0,0,0,.35))}
+.dr-icon{width:96px;height:96px;border-radius:22px;display:grid;place-items:center;margin:0 auto;
+  background:linear-gradient(155deg,#4A4A4C,#141414 62%);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 0 0 .5px rgba(255,255,255,.14)}
+.dr-icon img{width:62px;height:62px;display:block}
+.dr-splmid{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding-top:40px}
+.dr-btn{display:block;width:100%;height:56px;border-radius:28px;background:var(--dr-sel);color:#fff;
+  font:500 15.5px/1 'Inter',sans-serif;letter-spacing:.06em;text-transform:uppercase;transition:filter .15s}
+.dr-btn:hover{filter:brightness(1.3)}
+.dr-btn[disabled]{background:#8A8A8E;color:#D9D9DC;cursor:default}
+.dr-btn.light{background:#D9D9DB;color:#1C1C1C}
+.dr-btn.outline{background:transparent;color:#E8E8EA;border:1.2px solid rgba(255,255,255,.75);margin-top:12px}
+.dr-legal{font-size:12.5px;line-height:1.5;color:#E2E2E4;text-align:center;margin-top:24px}
+.dr-legal a,.dr-agelegal a{color:#4C9BF5;text-decoration:none}
+
+/* age */
+.dr-mark{display:block;width:86px;height:auto;margin:0 auto}
+.dr-mark path{fill:url(#drslGrad)}
+.dr-pill{display:inline-flex;align-items:center;gap:12px;background:var(--dr-soft);border-radius:10px;padding:9px 13px;margin-top:10px;
+  font:500 14.5px/1 'Inter',sans-serif;color:var(--dr-ink)}
+.dr-pill svg{width:19px;height:19px}
+.dr-pill .sep{width:1px;height:20px;background:#D4D4D8}
+.dr-quiz{font-size:12px;color:var(--dr-txt);margin-top:14px}
+.dr-ageh{font-size:23px;font-weight:700;letter-spacing:-.012em;margin-top:8px;color:var(--dr-ink)}
+.dr-ages{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.dr-age{display:block;width:100%;border-radius:18px;overflow:hidden;background:var(--dr-soft);transition:transform .14s, box-shadow .16s}
+.dr-age .ph{display:block;aspect-ratio:364/322;overflow:hidden}
+.dr-age .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.dr-age .lb{display:block;background:#1C1C1C;color:#fff;font:700 18.5px/1 'Inter',sans-serif;padding:16px 0 17px;text-align:center;letter-spacing:-.005em}
+.dr-age.on{box-shadow:0 0 0 3px var(--dr-yellow)}
+.dr-agelegal{font-size:12px;line-height:1.5;color:var(--dr-txt);text-align:center;margin:16px 6px 0}
+
+/* loader */
+.dr-ring{position:relative;width:178px;height:178px;margin:20px auto 0}
+.dr-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.dr-ring .c{position:absolute;inset:0;display:grid;place-items:center;font:700 40px/1 'Inter',sans-serif;letter-spacing:-.02em;color:var(--dr-ink)}
+.dr-users{font-size:28px;font-weight:700;letter-spacing:-.02em;text-align:center;margin-top:18px;color:var(--dr-ink)}
+.dr-users-s{font-size:14px;font-weight:500;color:var(--dr-txt);text-align:center;margin-top:3px}
+.dr-steps{display:flex;flex-direction:column;gap:10px;margin:18px 6px 0}
+.dr-step{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.35;color:var(--dr-muted);transition:color .3s}
+.dr-step .d{width:20px;height:20px;flex:none;border-radius:50%;border:1.5px solid #D4D4D8;display:grid;place-items:center;transition:.3s;margin-top:-1px}
+.dr-step .d svg{width:11px;height:11px;stroke:#fff;stroke-width:3.2;fill:none;opacity:0;stroke-linecap:round;stroke-linejoin:round}
+.dr-step.on{color:var(--dr-ink)}
+.dr-step.on .d{background:var(--dr-sel);border-color:var(--dr-sel)}
+.dr-step.on .d svg{opacity:1}
+.dr-step b{font-weight:600}
+.dr-revs{display:flex;gap:12px;margin:20px -16px 0;padding:0 16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.dr-revs::-webkit-scrollbar{display:none}
+.dr-rev{flex:none;width:262px;scroll-snap-align:center;background:var(--dr-soft);border-radius:18px;padding:16px 16px 14px}
+.dr-rev .who{display:flex;justify-content:space-between;font:600 15px/1.2 'Inter',sans-serif;color:var(--dr-ink)}
+.dr-rev .who span{font-weight:500;color:var(--dr-muted);font-size:13px}
+.dr-rev p{font-size:14px;line-height:1.45;color:var(--dr-txt);margin-top:8px}
+.dr-fine{font-size:11px;line-height:1.45;color:var(--dr-muted);text-align:center}
+
+/* profile payoff */
+.dr-card{background:var(--dr-card);border:1px solid var(--dr-line);border-radius:var(--r-ctl);padding:14px 14px 14px 12px;display:flex;gap:12px;align-items:center;margin-top:10px}
+.dr-card .im{width:56px;height:76px;flex:none;border-radius:12px;background:#FCEFEF;display:grid;place-items:center;overflow:hidden}
+.dr-card .im img{width:100%;height:100%;object-fit:contain;display:block}
+.dr-card .im.photo img{object-fit:cover}
+.dr-card .tx{flex:1;min-width:0}
+.dr-card small{display:block;font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--dr-muted)}
+.dr-card b{display:block;font-size:17px;font-weight:700;color:var(--dr-ink);margin-top:2px;letter-spacing:-.01em}
+.dr-card p{font-size:13px;line-height:1.4;color:var(--dr-txt);margin-top:3px}
+.dr-eyes{display:flex;flex-direction:column;gap:6px;flex:none;width:56px;align-items:center}
+.dr-eyes img{width:32px;height:32px;border-radius:50%;display:block}
+.dr-sws{display:flex;gap:5px;margin-top:7px}
+.dr-sws i{width:22px;height:22px;border-radius:50%;display:block;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.dr-looks-h{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 0}
+.dr-looks-h b{font-size:15px;font-weight:700;color:var(--dr-ink)}
+.dr-looks-h span{font-size:12.5px;color:var(--dr-muted)}
+.dr-looks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;padding-bottom:8px}
+.dr-look{border:1px solid var(--dr-line);border-radius:var(--r-ctl);overflow:hidden;background:#fff}
+.dr-look img{display:block;width:100%;height:150px;object-fit:contain;background:#fff;padding:8px 0 0}
+.dr-look span{display:block;font-size:12.5px;font-weight:600;color:#111;padding:6px 10px 9px;text-align:center}
+
+/* paywall — their dark screen with the light plan sheet */
+.scr--pay{background:linear-gradient(180deg,#232325 0%,#333335 55%,#38383A 100%);color:#fff}
+.scr--pay .scr-top{padding:46px 18px 0;display:flex;justify-content:space-between;align-items:center;height:86px}
+.dr-pback{width:40px;height:40px;display:grid;place-items:center;color:#fff;margin-left:-8px}
+.dr-pback svg{width:20px;height:20px}
+.dr-restore{font-size:16px;color:#fff}
+.scr--pay .scr-body{padding:0 18px}
+.scr--pay .dr-icon{width:58px;height:58px;border-radius:14px}
+.scr--pay .dr-icon img{width:38px;height:38px}
+.dr-payh{font-size:21px;line-height:1.28;font-weight:700;letter-spacing:-.012em;text-align:center;margin:14px 2px 0;color:#fff}
+.dr-paychips{display:flex;justify-content:center;gap:8px;margin-top:10px;flex-wrap:nowrap}
+.dr-pc{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px 0 6px;border-radius:15px;background:rgba(255,255,255,.1);font-size:12.5px;font-weight:600;color:#fff}
+.dr-pc img{width:18px;height:24px;object-fit:contain;background:#fff;border-radius:9px;padding:1px}
+.dr-pc .dots{display:flex;gap:2px;padding-left:4px}
+.dr-pc .dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dr-rate{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 0;width:max-content;border:1.5px solid rgba(255,255,255,.55);border-radius:22px;padding:8px 16px;
+  font:600 14.5px/1 'Inter',sans-serif;color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.dr-rate svg{width:20px;height:20px}
+.dr-rate .sep{width:1px;height:20px;background:rgba(255,255,255,.5)}
+.dr-feats{display:flex;flex-direction:column;gap:9px;margin:14px 0 10px}
+.dr-feat{display:flex;align-items:center;gap:11px;font-size:14px;line-height:1.3;color:#fff}
+.dr-feat .ck{width:20px;height:20px;flex:none;border-radius:50%;border:1.3px solid #fff;display:grid;place-items:center}
+.dr-feat .ck svg{width:10px;height:10px;stroke:#fff;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.scr--pay .scr-foot{background:var(--dr-sheet);border-radius:26px 26px 0 0;padding:20px 16px 22px;color:#111}
+.dr-plans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dr-plan{position:relative;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;background:#fff;border:2.5px solid #E6E6E8;border-radius:22px;padding:22px 6px 13px;text-align:center;transition:.16s}
+.dr-plan.on{border-color:var(--dr-yellow)}
+.dr-plan .t{display:block;font-size:20px;font-weight:600;color:#111;letter-spacing:-.01em}
+.dr-plan .p{display:block;font-size:16px;color:#6E6E73;margin-top:9px}
+.dr-plan .s{display:block;font-size:11.5px;color:#6E6E73;margin-top:5px;font-weight:500}
+.dr-plan .s em{font-style:normal;color:#111;font-weight:700}
+.dr-badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--dr-yellow);color:#111;
+  border-radius:12px;padding:5px 9px;font:600 11.5px/1 'Inter',sans-serif}
+.dr-incl{display:flex;justify-content:center;flex-wrap:wrap;column-gap:12px;row-gap:2px;margin:10px 0 10px;font-size:11.5px;font-weight:500;color:#6E6E73}
+.dr-trust{font-size:11.5px;line-height:1.4;color:#6E6E73;text-align:center;margin-top:8px}
+
+/* offer — their quiz system: white, black selected card */
+.scr--offer{background:var(--dr-bg)}
+.dr-x{position:absolute;right:14px;top:50px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--dr-ink);z-index:3}
+.dr-x svg{width:20px;height:20px}
+.dr-oh{font-size:25px;line-height:1.3;font-weight:700;letter-spacing:-.012em;text-align:center;margin:44px 10px 0;color:var(--dr-ink)}
+.dr-prof{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:14px;font-size:13px;color:var(--dr-txt)}
+.dr-prof .dots{display:flex;gap:3px}
+.dr-prof .dots i{width:12px;height:12px;border-radius:50%;display:block}
+.dr-cmp{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.dr-crow{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid var(--dr-line);border-radius:var(--r-ctl);padding:15px 18px 15px 20px;background:var(--dr-card)}
+.dr-crow .l b{display:block;font-size:15.5px;font-weight:600;color:var(--dr-ink)}
+.dr-crow .l span{display:block;font-size:12.5px;color:var(--dr-muted);margin-top:3px}
+.dr-crow .r{text-align:right;font-size:17px;font-weight:600;color:var(--dr-muted);white-space:nowrap}
+.dr-crow .r small{display:block;font-size:11px;font-weight:500}
+.dr-crow.hi{background:var(--dr-sel);border-color:var(--dr-sel);position:relative;margin-top:8px}
+.dr-crow.hi .l b,.dr-crow.hi .r{color:#fff}
+.dr-crow.hi .l span{color:#C7C7CC}
+.dr-crow.hi .r s{font-size:13px;color:#9A9AA0;font-weight:500;margin-right:6px}
+.dr-crow.hi .dr-badge{left:auto;right:16px;transform:none}
+.dr-onote{font-size:13px;line-height:1.5;color:var(--dr-txt);text-align:center;margin:16px 8px 0}
+
+/* dark mode — an approximation: Dressly's quiz frames are light only */
+.phone-in.dark{--dr-bg:#111113;--dr-card:#1C1C1E;--dr-line:#2E2E31;--dr-soft:#1F1F22;--dr-photo:#2A2D31;
+  --dr-ink:#F2F2F4;--dr-txt:#C7C7CC;--dr-muted:#8E8E93;--dr-sel:#F2F2F4;--dr-sel-ink:#111113;--dr-prog:#2E2E31;--dr-sheet:#1C1C1E;
+  background:var(--dr-bg)}
+.phone-in.dark .screenwrap{background:var(--dr-bg)}
+.phone-in.dark .dr-opt:not(.on) .dr-radio,.phone-in.dark .dr-tile:not(.on) .dr-radio{border-color:#48484C}
+.phone-in.dark .dr-opt.on .dr-radio,.phone-in.dark .dr-tile.on .dr-radio{border-color:#111113}
+.phone-in.dark .dr-opt.on .dr-radio i,.phone-in.dark .dr-tile.on .dr-radio i{background:#111113}
+.phone-in.dark .dr-opt.media .thumb{background:#fff;border-radius:12px}
+.phone-in.dark .dr-card .im{background:#2A2224}
+.phone-in.dark .dr-pill .sep{background:#3A3A3E}
+.phone-in.dark .dr-age .lb{background:#2C2C2E}
+.phone-in.dark .dr-btn{color:#111113}
+.phone-in.dark .dr-btn.outline{color:#E8E8EA}
+.phone-in.dark .dr-btn.light{background:#D9D9DB;color:#1C1C1C}
+.phone-in.dark .dr-btn[disabled]{background:#3A3A3C;color:#7C7C80}
+.phone-in.dark .dr-step.on .d svg{stroke:#111113}
+.phone-in.dark .ringbg{stroke:#2E2E31}
+.phone-in.dark .ringfg{stroke:#F2F2F4}
+.phone-in.dark .scr--pay{background:linear-gradient(180deg,#0E0E10 0%,#1A1A1C 60%,#1E1E20 100%)}
+.phone-in.dark .scr--pay .scr-foot{color:#F2F2F4}
+.phone-in.dark .dr-plan{background:#2A2A2D;border-color:#3A3A3E}
+.phone-in.dark .dr-plan.on{border-color:var(--dr-yellow)}
+.phone-in.dark .dr-plan .t{color:#F2F2F4}
+.phone-in.dark .dr-plan .p,.phone-in.dark .dr-plan .s,.phone-in.dark .dr-incl,.phone-in.dark .dr-trust{color:#A1A1A6}
+.phone-in.dark .dr-plan .s em{color:#F2F2F4}
+.phone-in.dark .dr-crow.hi .l b,.phone-in.dark .dr-crow.hi .r{color:#111113}
+.phone-in.dark .dr-crow.hi .l span{color:#4A4A4E}
+.phone-in.dark .dr-look{border-color:#2E2E31}
+.phone-in.dark .dr-mark path{fill:url(#drslGradD)}
+
+/* prototype toolbar, walkthrough, QR */
+.tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:520px}
+.seg{display:inline-flex;align-items:center;background:#fff;border:1px solid #E4E4E7;border-radius:20px;padding:3px;gap:2px}
+.seg button{padding:6px 11px;border-radius:16px;font:600 12px/1 'Inter',sans-serif;color:var(--ink2);transition:.14s}
+.seg button.on{background:var(--ink);color:#fff}
+.demo-btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:20px;background:var(--accent);color:#fff;
+  font:700 12px/1 'Inter',sans-serif}
+.demo-cap{width:390px;max-width:calc(100vw - 24px);background:#fff;border:1px solid var(--hair);border-radius:16px;padding:14px 14px 12px;
+  display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;box-shadow:0 4px 18px rgba(17,17,17,.07)}
+.demo-cap .bar{position:absolute;left:0;top:0;right:0;height:3px;background:#EEEEF0}
+.demo-cap .bar i{display:block;height:100%;width:0;background:var(--dr-yellow);transition:width .25s linear}
+.demo-cap p{flex:1;font-size:13.5px;line-height:1.45;color:var(--ink);margin:0;font-weight:500}
+.demo-cap button{font:700 12px/1 'Inter',sans-serif;color:var(--ink2);padding:7px 10px;border-radius:12px;border:1px solid #E4E4E7;flex:none}
+.finger{position:absolute;z-index:90;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(17,17,17,.24);
+  border:2px solid rgba(255,255,255,.95);box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;opacity:0;left:50%;top:60%;
+  transition:left .32s cubic-bezier(.4,0,.2,1),top .32s cubic-bezier(.4,0,.2,1),opacity .2s,transform .15s}
+.finger.show{opacity:1}
+.finger.press{transform:scale(.78);background:rgba(17,17,17,.4)}
+.qr{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--hair);border-radius:16px;padding:10px 16px 10px 10px;text-align:left}
+.qr img{width:123px;height:123px;display:block;image-rendering:pixelated;border-radius:6px}
+.qr span{font-size:12.5px;line-height:1.45;color:var(--ink2)}
+.qr b{display:block;color:var(--ink);font-size:13.5px}
+@media(max-width:1080px){.qr{display:none}}
+
+#view-proto .tools{order:0} #view-proto .demo-cap{order:1} #view-proto .phone{order:2} #view-proto .chips{order:3}
+#view-proto .chiphint{order:4} #view-proto .qr{order:5}
+.cta-row .qr{order:2}
+/* on a phone: the prototype is the screen */
+@media(max-width:500px){
+  #view-proto .phonecol{padding:0 0 28px;gap:14px}
+  #view-proto .phone{width:100vw;height:calc(100svh - 58px);min-height:640px;border:0;border-radius:0;box-shadow:none;order:1}
+  #view-proto .phone-in{border-radius:0}
+  #view-proto .island,#view-proto .sbar,#view-proto .homebar{display:none}
+  #view-proto .scr-top{padding-top:12px}
+  #view-proto .scr-foot{padding-bottom:18px}
+  #view-proto .scr--pay .scr-top{padding-top:8px;height:56px}
+  #view-proto .scr--pay .scr-foot{padding-bottom:16px}
+  #view-proto .dr-x{top:10px}
+  #view-proto .tools{order:3;padding:0 12px}
+  #view-proto .demo-cap{position:fixed;left:12px;right:12px;bottom:12px;width:auto;max-width:none;z-index:95}
+  #view-proto .chips{order:4;padding:0 12px}
+  #view-proto .chiphint{order:5}
+}
+
+.herobtns{display:flex;justify-content:center;margin-top:30px}
+.ghostbtn{display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--hair2);color:var(--ink);font-size:14px;
+  font-weight:700;padding:9px 20px 9px 9px;border-radius:30px;box-shadow:0 2px 12px rgba(17,17,17,.06);transition:.16s}
+.ghostbtn:hover{box-shadow:0 4px 18px rgba(17,17,17,.1)}
+.ghostbtn .pl{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center}
+.ghostbtn .pl svg{width:12px;height:12px;fill:#fff;margin-left:2px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:470px;margin:0 auto}
+.chip{padding:7px 13px;border-radius:20px;border:1px solid #E4E4E7;background:#fff;
+  font:600 12px/1 'Inter',sans-serif;color:var(--ink2);transition:.14s}
+.chip:hover{color:var(--ink);border-color:#C9C9CE}
+.chip.offer{border-style:dashed;border-color:#B08400;color:var(--accent-lift)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff;border-style:solid}
+.chiphint{text-align:center;font-size:11px;color:var(--ink3);margin:0;max-width:430px}
+
+/* ============ the short panel ============ */
+.pn{padding:30px 30px 60px}
+.pn-n{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.pn-n.ctx{color:var(--panel-muted)}
+.pn-t{font-size:23px;line-height:1.18;font-weight:700;letter-spacing:-.028em;margin:8px 0 0;color:var(--panel-ink)}
+.pn-hyp{font-size:15px;line-height:1.62;color:#2E2E33;margin:16px 0 0}
+.pn-hyp b{font-weight:700;color:var(--panel-ink)}
+.pn-out{margin-top:22px;border-top:1px solid var(--panel-line);padding-top:18px}
+.pn-out .lab{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--panel-muted)}
+.pn-out .v{font-size:31px;font-weight:700;letter-spacing:-.035em;color:var(--accent-ink);margin-top:7px;line-height:1}
+.pn-kept{margin-top:22px;font-size:12.5px;line-height:1.55;color:var(--panel-muted)}
+.pn-kept b{color:#2E2E33;font-weight:700}
+.pn-foot{font-size:11.5px;line-height:1.55;color:var(--panel-muted);border-top:1px solid var(--panel-line);
+  padding-top:14px;margin-top:26px}
+.pn-sep{height:1px;background:var(--panel-line);margin:26px 0}
+.hidden{display:none !important}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="drslGrad" x1="0" x2="0" y1="0" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#1A1A1A"/><stop offset="1" stop-color="#7A7A7E"/></linearGradient>
+    <linearGradient id="drslGradD" x1="0" x2="0" y1="0" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#BDBDBD"/><stop offset="1" stop-color="#fff"/></linearGradient>
+    <symbol id="drsl" viewBox="0 0 114 24"><path d="M96.883 23.666V.333h4.334v19.666h12.2v3.667z"/><path d="M75.153 24a17.8 17.8 0 0 1-5.233-.767q-2.501-.799-3.967-2.033l1.5-3.367q1.4 1.1 3.467 1.834a12.6 12.6 0 0 0 4.233.733q1.833 0 2.967-.4 1.132-.4 1.666-1.067.534-.7.534-1.566 0-1.067-.767-1.7-.767-.668-2-1.034-1.2-.399-2.7-.733a53 53 0 0 1-2.966-.767q-1.467-.466-2.7-1.166a6.05 6.05 0 0 1-1.967-1.934q-.767-1.2-.767-3.066 0-1.9 1-3.467 1.033-1.6 3.1-2.533 2.1-.967 5.3-.967 2.1 0 4.167.533 2.067.534 3.6 1.534l-1.367 3.366a12.4 12.4 0 0 0-3.233-1.366q-1.667-.467-3.2-.467-1.8 0-2.933.433-1.1.434-1.634 1.134-.5.7-.5 1.6 0 1.066.734 1.733.766.634 1.966 1 1.233.367 2.733.733 1.5.334 2.967.767 1.5.434 2.7 1.133a5.4 5.4 0 0 1 1.967 1.9q.766 1.2.767 3.034 0 1.866-1.034 3.466-1 1.568-3.1 2.534-2.1.933-5.3.933"/><path d="M35.539 23.666V.333h9.6q3.1 0 5.3 1 2.233 1 3.433 2.866t1.2 4.434q0 2.565-1.2 4.433-1.2 1.833-3.433 2.833-2.2.967-5.3.967h-7.2l1.933-1.967v8.767zm15.267 0-5.9-8.467h4.633l5.933 8.467zm-10.934-8.3-1.933-2.067h7q2.865 0 4.3-1.233 1.467-1.233 1.467-3.433 0-2.235-1.467-3.434-1.434-1.2-4.3-1.2h-7l1.933-2.133z"/><path d="M0 23.666V.333h10.2q3.8 0 6.667 1.466 2.866 1.467 4.466 4.067t1.6 6.133q0 3.5-1.6 6.133-1.6 2.601-4.466 4.067T10.2 23.666zm4.333-3.667H10q2.634 0 4.533-1 1.934-1 2.967-2.8 1.067-1.8 1.067-4.2 0-2.433-1.067-4.2-1.034-1.8-2.967-2.8-1.899-1-4.533-1H4.333z"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="#FFC531" d="M12 2.2l2.95 6.3 6.85.8-5.08 4.7 1.37 6.8L12 17.4l-6.09 3.4 1.37-6.8L2.2 9.3l6.85-.8z"/></symbol>
+  </defs>
+</svg>
+
+<div class="nav">
+  <div class="nav-in">
+    <div class="nav-brand">
+      <span class="mk"><img src="img/d-white.png" alt="Dressly"></span>
+      <b>Growth Audit</b><span>· Dressly</span>
+    </div>
+    <div class="nav-links">
+      <button class="on" data-view="over">Overview</button>
+      <button data-view="proto">Prototype</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= OVERVIEW ======================= -->
+<div class="view on" id="view-over">
+
+<div class="hero">
+  <div class="wrap">
+    <!-- month + year = the day you build, not this file --><div class="eyebrow">Growth Audit · December 2026</div>
+    <h1>Dressly</h1>
+    <p class="lede">Five ideas to unlock more revenue from the traffic you already have.</p>
+    <div class="meta">Prepared by <b>Adapty</b> · based on your live iOS flow and your App Store listing</div>
+    <div class="herobtns"><button class="ghostbtn" data-demo><span class="pl"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span>Watch the 30-second walkthrough</button></div>
+    <div class="stats">
+      <div class="stat"><b>30,000+</b><span>apps run subscriptions<br>on Adapty</span></div>
+      <div class="stat"><b>5</b><span>ideas, each rebuilt<br>as a working screen</span></div>
+      <div class="stat"><b>0</b><span>design changes<br>to your art direction</span></div>
+    </div>
+
+    <div class="fb">
+      <div class="fb-k">Built in Adapty Flow Builder</div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Millions of dollars</b> in subscription revenue pass through Flow Builder every month.</p>
+      </div>
+      <div class="fb-i">
+        <span class="tick"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>
+        <p><b>Nearly 500 apps</b> actively build their paywalls and onboarding in it — plenty of them past $100K MRR.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">What this is</div>
+    <h2>We took your quiz the way a new user does, then rebuilt the parts we think are leaving money on the table.</h2>
+    <p class="body">Adapty powers subscriptions for <b>30,000+ apps</b>, so we get to see what actually moves conversion and ARPU across the market rather than inside one app. We pointed that at Dressly: installed it, answered every question from the splash to the paywall, read your App Store listing and your website, and looked for gaps between what you already have and what you currently show people.</p>
+    <p class="body">What follows is five ideas — not fifteen. Each one is a hypothesis you can A/B test, and each one is built into a clickable prototype so you can see it rather than imagine it. <b>The prototype uses your design, not ours.</b></p>
+
+    <div class="notes">
+      <div class="note">
+        <h4>We did not redesign your app</h4>
+        <p>Every screen in the prototype is yours — the white quiz cards and black selected state, the portraits, the body-shape illustrations, the dark paywall with its yellow trial badge. Only the order changed, plus a few things you already have but do not show at the right moment. This is not a design pitch.</p>
+      </div>
+      <div class="note">
+        <h4>You may have tested some of this</h4>
+        <p>We are working from the outside, so we cannot see your experiment history. If one of these is something you have already run, tell us — we will go deeper on the rest rather than repeat it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="sec">
+  <div class="wrap">
+    <div class="sec-k">The five ideas</div>
+    <h2>Ranked by what we would test first.</h2>
+    <p class="body">Each one links straight to the screen in the prototype.</p>
+
+    <div class="ideas">
+      <button class="idea" data-jump="offer">
+        <span class="no">01</span>
+        <span>
+          <h3>Catch the “not now” with your monthly plan</h3>
+          <p>The paywall offers two things: a weekly trial at $11.99 a week, or a year at $79.99. Your App Store also lists a $24.99 monthly plan that the flow never shows. Offer it once, with no trial, to the people who back out of the paywall.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>second chance</span></span>
+      </button>
+
+      <button class="idea" data-jump="profile">
+        <span class="no">02</span>
+        <span>
+          <h3>Show the style profile the quiz just built</h3>
+          <p>People answer 17 questions — body shape, eye and hair colour, the areas to downplay, the style they like — then a loader goes straight to the price. Your app already turns those answers into a colour type and a body-shape guide. Show it before asking for money.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–20%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">03</span>
+        <span>
+          <h3>Put their profile in the paywall headline</h3>
+          <p>“Your journey to unlocking your best style starts here!” reads the same for everyone. Someone who just picked Hourglass, brown hair and hazel eyes should see their own plan in the headline.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +15–20%</b><span>to purchase</span></span>
+      </button>
+
+      <button class="idea" data-jump="paywall">
+        <span class="no">04</span>
+        <span>
+          <h3>Show the year as $1.54 a week</h3>
+          <p>The year card says $79.99 billed annually, right next to $11.99 a week. Paying weekly for a year costs $623.48, so the year is 87% less. Nothing on the screen says so.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>ARPU +10–15%</b><span>annual mix</span></span>
+      </button>
+
+      <button class="idea" data-jump="splash">
+        <span class="no">05</span>
+        <span>
+          <h3>Ask for tracking after the paywall</h3>
+          <p>The first thing a new install sees is the system tracking dialog, on top of your splash, before a single question. Ask after the paywall instead, once the quiz has given people a reason to stay.</p>
+          <span class="seeit">See the screen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </span>
+        <span class="out"><b>CR +10–15%</b><span>to purchase</span></span>
+      </button>
+    </div>
+
+    <div class="band">
+      <div class="txt">
+        <div class="lab">Potential outcome</div>
+        <p>Run together, these five work on the minute between the last question and the purchase: what people see after the quiz, what the paywall says to them, and what happens when they say no.</p>
+      </div>
+      <div class="nums">
+        <div><b>+25%</b><span>CR to purchase</span></div>
+        <div><b>+30%</b><span>ARPU</span></div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <div class="qr"><img src="img/qr.svg?v=1" alt="QR code for the prototype"><span><b>Or open it on your phone</b>Scan to try the flow in your hand.</span></div>
+      <button class="bigbtn" data-view="proto">Open the prototype
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="wrap">
+    Impact ranges are Adapty's expected effect from teardowns and A/B tests across subscription apps — not measured lift for Dressly. Every price, rating, quote and feature line here and in the prototype comes from Dressly's own App Store listing, website and in-app screens; prices are as listed on the US App Store.
+  </div>
+</div>
+</div><!-- /view-over -->
+
+<!-- ======================= PROTOTYPE ======================= -->
+<div class="view" id="view-proto">
+<div class="stage">
+  <div class="phonecol">
+    <div class="tools" id="tools">
+      <div class="seg" id="segTheme"><button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></div>
+      <button class="demo-btn" id="demoBtn"><svg viewBox="0 0 24 24" width="11" height="11" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>30-sec walkthrough</button>
+    </div>
+    <div class="phone">
+      <div class="phone-in" id="phoneIn">
+        <div class="island"></div>
+        <div class="sbar" id="sbar">
+          <span>9:41</span>
+          <span class="glyphs">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7.5" width="3" height="3.5" rx="1"/><rect x="4.5" y="5.5" width="3" height="5.5" rx="1"/><rect x="9" y="3" width="3" height="8" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><path d="M8 10.5 5.6 7.9a3.4 3.4 0 0 1 4.8 0L8 10.5Zm0-5.6a6.4 6.4 0 0 0-4.5 1.9L1.7 4.9a9 9 0 0 1 12.6 0l-1.8 1.9A6.4 6.4 0 0 0 8 4.9Z"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="20" height="10.8" rx="3" stroke="currentColor" stroke-opacity=".5"/><rect x="2.2" y="2.2" width="16.5" height="7.6" rx="1.8" fill="currentColor"/><path d="M22.3 4.1v3.8a2 2 0 0 0 0-3.8Z" fill="currentColor" fill-opacity=".5"/></svg>
+          </span>
+        </div>
+        <div class="homebar" id="homebar"></div>
+        <div class="finger" id="finger"></div>
+        <div class="screenwrap">
+
+<!-- SPLASH (no tracking prompt) -->
+<section class="scr scr--splash" data-id="splash" data-light="1">
+  <div class="dr-splbg"><img src="img/splash-top.jpg" alt=""></div>
+  <div class="scr-top" style="padding:0"></div>
+  <div class="scr-body"><div class="dr-splmid"><img class="dr-bigd" src="img/d-white.png" alt="Dressly"></div></div>
+  <div class="scr-foot">
+    <button class="dr-btn light">Log in</button>
+    <button class="dr-btn outline" id="signUp" data-go="age">Sign up</button>
+    <p class="dr-legal">By continuing, I agree with <a>Terms of Use</a> / <a>Privacy Policy</a></p>
+  </div>
+</section>
+
+<!-- AGE -->
+<section class="scr" data-id="age">
+  <div class="scr-top" style="padding-top:46px">
+    <div class="dr-nav" style="height:44px"><button class="dr-back" data-go="splash" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></button></div>
+  </div>
+  <div class="scr-body" style="text-align:center">
+    <svg class="dr-mark" viewBox="0 0 114 24"><use href="#drsl"/></svg>
+    <div><span class="dr-pill"><svg><use href="#star"/></svg>4.4 out of 5<span class="sep"></span>800k users</span></div>
+    <p class="dr-quiz">3-minute Quiz</p>
+    <h2 class="dr-ageh">Dress effortlessly</h2>
+    <p class="dr-sub" style="margin-top:6px;font-size:15px">Simplify your wardrobe with a personalized plan that finds outfits for you.</p>
+    <div class="dr-ages" id="ageGrid"></div>
+    <p class="dr-agelegal">By selecting your option, you agree to the <a>Terms and Conditions</a>, <a>Privacy Policy</a> and <a>Subscription Terms</a></p>
+    <div style="height:14px"></div>
+  </div>
+</section>
+
+<!-- BODY SHAPE -->
+<section class="scr" data-id="shape">
+  <div class="scr-top">
+    <div class="dr-nav"><button class="dr-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <span class="dr-sect">Look &amp; Fit</span><span class="dr-prog" data-p="1.6"></span></div>
+    <h2 class="dr-h">What is your body shape?</h2>
+  </div>
+  <div class="scr-body"><div class="dr-opts" id="shapeList" style="margin-top:22px"></div></div>
+</section>
+
+<!-- EYES -->
+<section class="scr" data-id="eye">
+  <div class="scr-top">
+    <div class="dr-nav"><button class="dr-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <span class="dr-sect">Color</span><span class="dr-prog" data-p="2.35"></span></div>
+    <h2 class="dr-h">What is your eye color?</h2>
+    <p class="dr-sub">Choose your eye color, please</p>
+  </div>
+  <div class="scr-body"><div class="dr-opts" id="eyeList" style="margin-top:20px"></div></div>
+</section>
+
+<!-- HAIR -->
+<section class="scr" data-id="hair">
+  <div class="scr-top">
+    <div class="dr-nav"><button class="dr-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <span class="dr-sect">Color</span><span class="dr-prog" data-p="2.65"></span></div>
+    <h2 class="dr-h">What is your hair color?</h2>
+    <p class="dr-sub">Choose your hair color, please</p>
+  </div>
+  <div class="scr-body"><div class="dr-opts" id="hairList" style="margin-top:20px"></div></div>
+</section>
+
+<!-- STYLE -->
+<section class="scr" data-id="style">
+  <div class="scr-top">
+    <div class="dr-nav"><button class="dr-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <span class="dr-sect">Personal Style</span><span class="dr-prog" data-p="3.4"></span></div>
+    <h2 class="dr-h">What style do you feel drawn to?</h2>
+  </div>
+  <div class="scr-body"><div class="dr-grid" id="styleGrid"></div></div>
+</section>
+
+<!-- NOTHING TO WEAR -->
+<section class="scr" data-id="wear">
+  <div class="scr-top">
+    <div class="dr-nav"><button class="dr-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <span class="dr-sect">Personal Style</span><span class="dr-prog" data-p="3.8"></span></div>
+    <h2 class="dr-h">How often do you feel like you have ‘nothing to wear’?</h2>
+  </div>
+  <div class="scr-body"><div class="dr-opts" id="wearList"></div></div>
+</section>
+
+<!-- LOADER -->
+<section class="scr" data-id="loader">
+  <div class="scr-top" style="padding-top:58px;text-align:center">
+    <svg class="dr-mark" viewBox="0 0 114 24"><use href="#drsl"/></svg>
+  </div>
+  <div class="scr-body">
+    <div class="dr-ring">
+      <svg viewBox="0 0 120 120"><circle class="ringbg" cx="60" cy="60" r="52" fill="none" stroke="#DFE4EC" stroke-width="5.5"/>
+        <circle class="ringfg" id="ringFg" cx="60" cy="60" r="52" fill="none" stroke="#1C1C1C" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"/></svg>
+      <div class="c" id="ringPct">0%</div>
+    </div>
+    <div class="dr-users">800k users</div>
+    <p class="dr-users-s">have already tried Dressly</p>
+    <div class="dr-steps" id="loadSteps">
+      <div class="dr-step"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+      <div class="dr-step"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+      <div class="dr-step"><span class="d"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span class="t">—</span></div>
+    </div>
+    <div class="dr-revs" id="revs"></div>
+  </div>
+  <div class="scr-foot" style="padding-top:8px"><p class="dr-fine">Reviews are from dressly.world. User numbers are based on internal company data.</p></div>
+</section>
+
+<!-- PROFILE (new payoff) -->
+<section class="scr" data-id="profile">
+  <div class="scr-top">
+    <div class="dr-nav"><button class="dr-back" data-back aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></button>
+      <span class="dr-sect">Your Style Profile</span><span class="dr-prog" data-p="4"></span></div>
+    <h2 class="dr-h" style="margin-top:12px">Your style profile is ready</h2>
+  </div>
+  <div class="scr-body">
+    <div class="dr-card"><div class="im"><img id="pfShapeImg" src="img/shape3-a.png" alt=""></div>
+      <div class="tx"><small>Body shape</small><b id="pfShape"></b><p id="pfShapeTip"></p></div></div>
+    <div class="dr-card"><div class="dr-eyes"><img id="pfEye" src="img/eye2.png" alt=""><img id="pfHair" src="img/hair2.png" alt=""></div>
+      <div class="tx"><small>Your color type</small><b id="pfSeason"></b><div class="dr-sws" id="pfSw"></div><p id="pfSeasonWhy"></p></div></div>
+    <div class="dr-card"><div class="im photo"><img id="pfStyleImg" src="img/sty1.png" alt=""></div>
+      <div class="tx"><small>Your style</small><b id="pfStyle"></b><p id="pfWear"></p></div></div>
+    <div class="dr-looks-h"><b>Your first looks</b><span>30+ in your plan</span></div>
+    <div class="dr-looks" id="pfLooks"></div>
+  </div>
+  <div class="scr-foot"><button class="dr-btn" data-go="paywall">Continue</button></div>
+</section>
+
+<!-- PAYWALL -->
+<section class="scr scr--pay" data-id="paywall" data-light="1">
+  <div class="scr-top">
+    <button class="dr-pback" id="payClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 19l-7-7 7-7"/></svg></button>
+    <span class="dr-restore">Restore</span>
+  </div>
+  <div class="scr-body">
+    <div class="dr-icon"><img src="img/d-white.png" alt="Dressly"></div>
+    <h2 class="dr-payh" id="payH"></h2>
+    <div class="dr-paychips" id="payChips"></div>
+    <div class="dr-rate"><svg><use href="#star"/></svg>4.4 out of 5<span class="sep"></span>800k users</div>
+    <div class="dr-feats" id="featList"></div>
+  </div>
+  <div class="scr-foot">
+    <div class="dr-plans" id="planList">
+      <button class="dr-plan" data-v="week"><span class="dr-badge">3d free trial</span><span class="t">1 week</span><span class="p">$11.99</span><span class="s">billed per week</span></button>
+      <button class="dr-plan" data-v="year"><span class="dr-badge">Save 87%</span><span class="t">1 year</span><span class="p">$79.99</span><span class="s"><em>$1.54 / week</em> · billed annually</span></button>
+    </div>
+    <div class="dr-incl"><span>✓ Personalized Outfits</span><span>✓ Insights</span><span>✓ AI Outfit Scanner</span></div>
+    <button class="dr-btn" id="payCta"></button>
+    <p class="dr-trust" id="payTrust"></p>
+  </div>
+</section>
+
+<!-- OFFER on close -->
+<section class="scr scr--offer sheet" data-id="offer">
+  <button class="dr-x" id="offClose" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div class="scr-top">
+    <h2 class="dr-oh">Not ready for a trial?<br>Start with one month.</h2>
+    <div class="dr-prof" id="offProf"></div>
+  </div>
+  <div class="scr-body">
+    <div class="dr-cmp">
+      <div class="dr-crow"><span class="l"><b>Weekly plan</b><span>$11.99 a week, over a month</span></span><span class="r">$51.96<small>per month</small></span></div>
+      <div class="dr-crow"><span class="l"><b>Monthly plan</b><span>Standard price</span></span><span class="r">$34.99<small>per month</small></span></div>
+      <div class="dr-crow hi"><span class="dr-badge">Save 28%</span><span class="l"><b>1 month, today</b><span>No trial. Full access now.</span></span><span class="r"><s>$34.99</s>$24.99</span></div>
+    </div>
+    <p class="dr-onote" id="offNote"></p>
+  </div>
+  <div class="scr-foot">
+    <button class="dr-btn" id="offerCta">Get 1 month · $24.99</button>
+    <p class="dr-trust">Billed $24.99 today, then every month. Cancel anytime in Settings.</p>
+  </div>
+</section>
+
+        </div>
+      </div>
+    </div>
+    <div class="demo-cap hidden" id="demoCap"><div class="bar"><i id="demoProg"></i></div><p id="demoTxt"></p><button id="demoStop">Stop</button></div>
+    <div class="chips" id="chips"></div>
+    <p class="chiphint">Jump to any screen — answers already filled in.</p>
+    <div class="qr"><img src="img/qr.svg?v=1" alt="QR code for this prototype"><span><b>Open it on your phone</b>Scan to try the flow in your hand.</span></div>
+  </div>
+  <div class="panelcol"><div class="pn" id="panel"></div></div>
+</div>
+</div><!-- /view-proto -->
+
+<script>
+/* ================= options, in Dressly's own words and order ================= */
+var AGES = [{k:'18-34',img:'img/age1.png'},{k:'35-44',img:'img/age2.png'},{k:'45-54',img:'img/age3.png'},{k:'55+',img:'img/age4.png'}];
+var SHAPES = [
+  {k:'round',l:'Round',img:'img/shape1-a.png',tip:'V-necks, open jackets and straight-leg trousers that draw the eye up and lengthen.'},
+  {k:'triangle',l:'Triangle',img:'img/shape2-a.png',tip:'Structured shoulders and lighter tops, with darker straight or A-line bottoms.'},
+  {k:'hourglass',l:'Hourglass',img:'img/shape3-a.png',tip:'Wrap dresses, belted coats and high-rise trousers that follow your waist.'},
+  {k:'rectangle',l:'Rectangle',img:'img/shape4-a.png',tip:'Belts, peplums and layers that shape the waist.'},
+  {k:'inverted',l:'Inverted triangle',img:'img/shape5-a.png',tip:'Clean, simple shoulders up top, with wider or flared shapes below.'},
+  {k:'unsure',l:'I wish I knew',img:'img/shape4-a.png',tip:'Your Body-Shape Guide works it out with you in the app.'}
+];
+var EYES = [{k:'brown',l:'Brown',img:'img/eye1.png',w:0,deep:1},{k:'hazel',l:'Hazel',img:'img/eye2.png',w:1},{k:'blue',l:'Blue',img:'img/eye3.png',w:-1},
+  {k:'green',l:'Green',img:'img/eye4.png',w:1},{k:'gray',l:'Gray',img:'img/eye5.png',w:-1},{k:'amber',l:'Amber',img:'img/eye6.png',w:2}];
+var HAIRS = [{k:'blonde',l:'Blonde',img:'img/hair1.png',w:1,light:1},{k:'brown',l:'Brown',img:'img/hair2.png',w:1},{k:'red',l:'Red',img:'img/hair3.png',w:2},
+  {k:'black',l:'Black',img:'img/hair4.png',w:-1,deep:1},{k:'gray',l:'Gray',img:'img/hair5.png',w:-1,soft:1},{k:'white',l:'White',img:'img/hair6.png',w:-1,light:1}];
+var STYLES = [{k:'elegant',l:'Elegant & Classic',img:'img/sty1.png'},{k:'minimal',l:'Minimal & Chic',img:'img/sty2.png'},
+  {k:'relaxed',l:'Relaxed & Casual',img:'img/sty3.png'},{k:'mix',l:'Mix of everything',img:'img/sty4.png'}];
+var WEARS = [{k:'morning',l:'Every morning',p:'No more ‘nothing to wear’ mornings',pf:'Outfits planned for every morning'},
+  {k:'few',l:'A few times',p:'Fewer ‘nothing to wear’ days',pf:'Fewer ‘nothing to wear’ days'},
+  {k:'events',l:'Only for big events',p:'Ready for your next big event',pf:'Looks ready for big events'},
+  {k:'never',l:'Never',p:'More looks from what you own',pf:'More looks from what you own'}];
+var SEASONS = {
+  'Light spring':{sw:['#F6C9A8','#F2A07B','#F4D77E','#A8D5BA','#8EC5E8','#F4E6D4'],looks:[['sweet','Sweet Urban Balance'],['california','California Ease']],why:'Warm, light and clear shades'},
+  'Warm autumn': {sw:['#8B4A2B','#C2702E','#D4A24C','#6B6B2F','#7A2E2E','#E6D3B3'],looks:[['golden','Golden Hour Layers'],['ember','Warm Ember']],why:'Warm, rich, earthy shades'},
+  'Soft autumn': {sw:['#A47551','#C9A27E','#8C8B5A','#B5655B','#6E7F73','#E9DCC9'],looks:[['golden','Golden Hour Layers'],['ember','Warm Ember']],why:'Warm, muted shades'},
+  'Light summer':{sw:['#C9D6EA','#E7C3CF','#B9D3C8','#D8CBE6','#9FB6CD','#F2EEE9'],looks:[['cloud','Cloud Whisper'],['cream','Cream Comfort']],why:'Cool, light, soft shades'},
+  'Soft summer': {sw:['#9AA7B8','#B89BA8','#8E9E92','#C7BFC9','#6F7F95','#E3E0DC'],looks:[['cloud','Cloud Whisper'],['cream','Cream Comfort']],why:'Cool, muted shades'},
+  'Deep winter': {sw:['#111827','#7A1F3D','#1F3A8A','#0F5E4F','#F5F5F5','#6B21A8'],looks:[['winter','Winter Harmony'],['frosty','Frosty Ease']],why:'Cool, deep, high-contrast shades'}
+};
+var FEATS = ['Mix &amp; Match Outfit Formulas - 30+ looks','Body-Shape Guide — cuts that flatter you','See it on you first - try before you buy','Shopping List - direct links to shop each piece'];
+var REVIEWS = [
+  ['Manon Gosselin','CA','What made my experience better was how easy it was to choose what suited me.'],
+  ['ERIN SCHOMMER','USA','Easy to “try on” outfits. Love this feature!'],
+  ['Pam','USA','I’ve never done a vertical measurement! I knew most of me was “soft body type” but the vertical thing is new info - explains so much when I consider...']
+];
+function by(arr,k){ for(var i=0;i<arr.length;i++) if(arr[i].k===k) return arr[i]; }
+
+/* ================= state ================= */
+function defaults(){ return {theme:S0.theme, age:'35-44', shape:'hourglass', eye:'hazel', hair:'brown', style:'elegant', wear:'morning', plan:'week'}; }
+var S0={theme:'light'}, S=defaults();
+function season(){
+  var e=by(EYES,S.eye), h=by(HAIRS,S.hair), w=e.w+h.w;
+  if(w>=1) return h.light ? 'Light spring' : (w>=2 ? 'Warm autumn' : 'Soft autumn');
+  if(h.soft) return 'Soft summer';
+  if(h.light) return 'Light summer';
+  if(h.deep || e.deep) return 'Deep winter';
+  return 'Soft summer';
+}
+
+/* ================= builders ================= */
+var radio='<span class="dr-radio"><i></i></span>';
+function pick(key,val,next){ S[key]=val; syncScreen(); if(next) setTimeout(function(){ if(S[key]===val && !scr[next].classList.contains('is-active')) go(next); },340); }
+function buildAll(){
+  var g=document.getElementById('ageGrid'); g.innerHTML='';
+  AGES.forEach(function(a){ var b=document.createElement('button'); b.className='dr-age'; b.dataset.v=a.k;
+    b.innerHTML='<span class="ph"><img src="'+a.img+'" alt=""></span><span class="lb">Age: '+a.k+'</span>';
+    b.onclick=function(){ pick('age',a.k,'shape'); }; g.appendChild(b); });
+  function list(id,arr,key,next,kind){ var el=document.getElementById(id); el.innerHTML='';
+    arr.forEach(function(o){ var b=document.createElement('button'); b.className='dr-opt'+(kind==='shape'&&o.k!=='unsure'?' media':''); b.dataset.v=o.k;
+      var lead = kind==='shape' ? (o.k==='unsure'?'':'<img class="thumb" src="'+o.img+'" alt="">') : (kind==='sw' ? '<span class="sw"><img src="'+o.img+'" alt=""></span>' : '');
+      b.innerHTML=lead+'<span class="l">'+o.l+'</span>'+radio; b.onclick=function(){ pick(key,o.k,next); }; el.appendChild(b); }); }
+  list('shapeList',SHAPES,'shape','eye','shape');
+  list('eyeList',EYES,'eye','hair','sw');
+  list('hairList',HAIRS,'hair','style','sw');
+  list('wearList',WEARS,'wear','loader','');
+  var sg=document.getElementById('styleGrid'); sg.innerHTML='';
+  STYLES.forEach(function(o){ var b=document.createElement('button'); b.className='dr-tile'; b.dataset.v=o.k;
+    b.innerHTML='<span class="ph"><img src="'+o.img+'" alt=""></span><span class="lr"><span>'+o.l+'</span>'+radio+'</span>';
+    b.onclick=function(){ pick('style',o.k,'wear'); }; sg.appendChild(b); });
+  document.querySelectorAll('.dr-prog').forEach(function(p){ var v=parseFloat(p.dataset.p), h='';
+    for(var i=0;i<4;i++){ var f=Math.max(0,Math.min(1,v-i)); h+='<i><b style="width:'+(f*100)+'%"></b></i>'; } p.innerHTML=h; });
+  document.getElementById('revs').innerHTML=REVIEWS.map(function(r){ return '<div class="dr-rev"><div class="who">'+r[0]+'<span>'+r[1]+'</span></div><p>'+r[2]+'</p></div>'; }).join('');
+  document.getElementById('featList').innerHTML=FEATS.map(function(f){ return '<div class="dr-feat"><span class="ck"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>'+f+'</span></div>'; }).join('');
+}
+
+/* ================= everything downstream reads S ================= */
+function dots(sw,n){ return sw.slice(0,n).map(function(c){ return '<i style="background:'+c+'"></i>'; }).join(''); }
+function syncScreen(){
+  document.querySelectorAll('#ageGrid .dr-age').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.age); });
+  [['shapeList','shape'],['eyeList','eye'],['hairList','hair'],['wearList','wear']].forEach(function(p){
+    document.querySelectorAll('#'+p[0]+' .dr-opt').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S[p[1]]); }); });
+  document.querySelectorAll('#styleGrid .dr-tile').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.style); });
+
+  var sh=by(SHAPES,S.shape), e=by(EYES,S.eye), h=by(HAIRS,S.hair), st=by(STYLES,S.style), we=by(WEARS,S.wear);
+  var sn=season(), se=SEASONS[sn], known=S.shape!=='unsure';
+
+  /* loader reads the answers back */
+  var t=document.querySelectorAll('#loadSteps .t');
+  t[0].innerHTML = known ? '<b>'+sh.l+'</b> shape — picking cuts that flatter you' : 'Body shape — saving it for your Body-Shape Guide';
+  t[1].innerHTML = '<b>'+e.l+'</b> eyes, <b>'+h.l.toLowerCase()+'</b> hair — matching you to <b>'+sn+'</b>';
+  t[2].innerHTML = 'Choosing <b>'+st.l+'</b> looks for your first capsule';
+
+  /* profile payoff */
+  document.getElementById('pfShapeImg').src=sh.img;
+  document.getElementById('pfShape').textContent = known ? sh.l : 'Not sure yet';
+  document.getElementById('pfShapeTip').textContent=sh.tip;
+  document.getElementById('pfEye').src=e.img; document.getElementById('pfHair').src=h.img;
+  document.getElementById('pfSeason').textContent=sn;
+  document.getElementById('pfSw').innerHTML=dots(se.sw,6);
+  document.getElementById('pfSeasonWhy').textContent=se.why+' · refine it with a selfie in the app.';
+  document.getElementById('pfStyleImg').src=st.img;
+  document.getElementById('pfStyle').textContent=st.l;
+  document.getElementById('pfWear').textContent=we.pf+'.';
+  document.getElementById('pfLooks').innerHTML=se.looks.map(function(l){ return '<div class="dr-look"><img src="img/look-'+l[0]+'.jpg" alt=""><span>'+l[1]+'</span></div>'; }).join('');
+
+  /* paywall names the profile */
+  document.getElementById('payH').textContent = known ? 'Your '+sh.l+' plan in '+sn+' colors starts here!' : 'Your '+sn+' style plan starts here!';
+  document.getElementById('payChips').innerHTML =
+    (known ? '<span class="dr-pc"><img src="'+sh.img+'" alt="">'+sh.l+'</span>' : '')
+    + '<span class="dr-pc"><span class="dots">'+dots(se.sw,3)+'</span>'+sn+'</span>'
+    ;
+  document.querySelectorAll('#planList .dr-plan').forEach(function(b){ b.classList.toggle('on', b.dataset.v===S.plan); });
+  var wk=S.plan==='week';
+  document.getElementById('payCta').textContent = wk ? 'Start my free trial' : 'Get 1 year · $79.99';
+  document.getElementById('payTrust').textContent = wk ? '3 days free, then $11.99 every week. Cancel anytime in Settings.' : 'Billed $79.99 today, then once a year. Cancel anytime in Settings.';
+
+  /* offer keeps the profile */
+  document.getElementById('offProf').innerHTML='<span class="dots">'+dots(se.sw,4)+'</span><span>'+(known?sh.l+' · ':'')+sn+' · '+st.l+'</span>';
+  document.getElementById('offNote').textContent='Your style profile stays saved. '+we.p+'.';
+}
+
+/* ================= router ================= */
+var ORDER=['splash','age','shape','eye','hair','style','wear','loader','profile','paywall','offer'];
+var LABEL={splash:'Splash',age:'Age',shape:'Body shape',eye:'Eyes',hair:'Hair',style:'Style',wear:'Nothing to wear',loader:'Loader',profile:'Style profile',paywall:'Paywall',offer:'Offer on close'};
+var scr={}, hist=[], cur='splash', loadTimers=[];
+document.querySelectorAll('.scr').forEach(function(s){ scr[s.dataset.id]=s; });
+function chrome(){ var dark=S.theme==='dark', l=dark || !!scr[cur].dataset.light;
+  document.getElementById('sbar').classList.toggle('light',l); document.getElementById('homebar').classList.toggle('light',dark || cur==='splash'); }
+function enter(id){ chrome(); paintChips(); paintPanel(); clearLoad(); if(id==='loader') runLoader(); }
+function go(id,opts){
+  opts=opts||{}; if(id===cur) return;
+  var from=scr[cur], to=scr[id];
+  if(!opts.back) hist.push(cur);
+  from.classList.remove('is-active');
+  if(!to.classList.contains('sheet') && !from.classList.contains('sheet')) from.classList.add('is-past');
+  if(to.classList.contains('sheet')) from.classList.add('is-active');
+  Object.keys(scr).forEach(function(k){ if(k!==id && !(to.classList.contains('sheet') && k===cur)) scr[k].classList.remove('is-active'); });
+  to.classList.remove('is-past'); to.classList.add('is-active');
+  cur=id; enter(id);
+}
+function back(){
+  if(!hist.length) return;
+  var prev=hist.pop(); if(prev==='loader') prev=hist.pop()||'wear';
+  scr[cur].classList.remove('is-active');
+  scr[prev].classList.remove('is-past'); scr[prev].classList.add('is-active');
+  cur=prev; enter(prev);
+}
+function jump(id){
+  var i=ORDER.indexOf(id);
+  Object.keys(scr).forEach(function(k){ scr[k].classList.add('nofx'); scr[k].classList.remove('is-active','is-past'); });
+  hist=ORDER.slice(0,i<0?0:i);
+  if(id==='offer') scr.paywall.classList.add('is-active');
+  scr[id].classList.add('is-active'); cur=id;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){
+    Object.keys(scr).forEach(function(k){ scr[k].classList.remove('nofx'); }); }); });
+  syncScreen(); enter(id);
+}
+function paintChips(){
+  var c=document.getElementById('chips');
+  if(!c.children.length) ORDER.forEach(function(id){
+    var b=document.createElement('button'); b.className='chip'+(id==='offer'?' offer':''); b.textContent=LABEL[id];
+    b.dataset.id=id; b.onclick=function(){ stopDemo(); jump(id); }; c.appendChild(b); });
+  c.querySelectorAll('.chip').forEach(function(b){ b.classList.toggle('on', b.dataset.id===cur); });
+}
+function clearLoad(){ loadTimers.forEach(clearTimeout); loadTimers=[]; }
+function runLoader(){
+  var k=demo.on?0.5:1, dur=5200*k, t0=Date.now(), fg=document.getElementById('ringFg'), pc=document.getElementById('ringPct');
+  var steps=document.querySelectorAll('#loadSteps .dr-step'); steps.forEach(function(s){ s.classList.remove('on'); });
+  document.getElementById('revs').scrollLeft=0;
+  (function frame(){ var p=Math.min(1,(Date.now()-t0)/dur);
+    fg.style.strokeDashoffset=326.7*(1-p); pc.textContent=Math.round(p*100)+'%';
+    if(p<1 && cur==='loader') loadTimers.push(setTimeout(frame,40)); })();
+  [0.2,0.48,0.76].forEach(function(f,i){ loadTimers.push(setTimeout(function(){ steps[i].classList.add('on'); },dur*f)); });
+  [1,2].forEach(function(i){ loadTimers.push(setTimeout(function(){ var r=document.getElementById('revs'); r.scrollTo({left:i*274,behavior:'smooth'}); },dur*(0.33*i))); });
+  loadTimers.push(setTimeout(function(){ if(cur==='loader') go('profile'); },dur+250));
+}
+
+/* ================= wiring ================= */
+document.querySelectorAll('[data-go]').forEach(function(b){ b.addEventListener('click',function(){ if(!b.disabled) go(b.dataset.go); }); });
+document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click',back); });
+document.querySelectorAll('#planList .dr-plan').forEach(function(b){ b.addEventListener('click',function(){ S.plan=b.dataset.v; syncScreen(); }); });
+document.getElementById('payClose').addEventListener('click',function(){ go('offer'); });
+document.getElementById('offClose').addEventListener('click',function(){ jump('splash'); });
+document.getElementById('payCta').addEventListener('click',function(){ jump('splash'); });
+document.getElementById('offerCta').addEventListener('click',function(){ jump('splash'); });
+function setSeg(id,attr,val){ document.querySelectorAll('#'+id+' button').forEach(function(b){ b.classList.toggle('on', b.dataset[attr]===val); }); }
+function setTheme(th){ S.theme=th; S0.theme=th; document.getElementById('phoneIn').classList.toggle('dark',th==='dark'); setSeg('segTheme','theme',th); chrome(); }
+document.querySelectorAll('#segTheme button').forEach(function(b){ b.addEventListener('click',function(){ setTheme(b.dataset.theme); }); });
+
+/* ================= the 30-second walkthrough ================= */
+var demo={tok:0,on:false,t0:0,iv:null}, finger=document.getElementById('finger'), phoneIn=document.getElementById('phoneIn');
+function W(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+function cap(txt){ document.getElementById('demoTxt').textContent=txt; }
+async function tap(sel,tok){
+  if(demo.tok!==tok) throw 0;
+  var el=document.querySelector(sel); if(!el) return;
+  var r=el.getBoundingClientRect(), p=phoneIn.getBoundingClientRect(), z=p.width/phoneIn.offsetWidth||1;
+  finger.style.left=((r.left-p.left+r.width/2)/z)+'px'; finger.style.top=((r.top-p.top+r.height/2)/z)+'px';
+  finger.classList.add('show'); await W(380); if(demo.tok!==tok) throw 0;
+  finger.classList.add('press'); await W(120); finger.classList.remove('press'); el.click(); await W(160);
+  if(demo.tok!==tok) throw 0;
+}
+async function pause(ms,tok){ await W(ms); if(demo.tok!==tok) throw 0; }
+function startDemo(){
+  stopDemo(); var tok=++demo.tok; demo.on=true; demo.t0=Date.now();
+  var keep=S.theme; S=defaults(); S.theme=keep; S.shape='rectangle'; S.eye='blue'; S.hair='blonde'; S.style='minimal'; S.wear='few';
+  jump('splash');
+  document.getElementById('demoCap').classList.remove('hidden');
+  demo.iv=setInterval(function(){ document.getElementById('demoProg').style.width=Math.min(100,(Date.now()-demo.t0)/290)+'%'; },200);
+  (async function(){
+    try{
+      cap('A new install opens on your splash — no tracking dialog in the way.'); await pause(1500,tok);
+      await tap('#signUp',tok);
+      cap('Your quiz, your screens. Age first.'); await pause(500,tok);
+      await tap('#ageGrid [data-v="35-44"]',tok); await pause(450,tok);
+      cap('Body shape — they pick Hourglass.'); await pause(350,tok);
+      await tap('#shapeList [data-v=hourglass]',tok); await pause(450,tok);
+      cap('Eye and hair colour decide their colour type.'); await pause(250,tok);
+      await tap('#eyeList [data-v=hazel]',tok); await pause(450,tok);
+      await tap('#hairList [data-v=brown]',tok); await pause(450,tok);
+      cap('The style they feel drawn to.'); await pause(250,tok);
+      await tap('#styleGrid [data-v=elegant]',tok); await pause(450,tok);
+      await tap('#wearList [data-v=morning]',tok);
+      cap('The loader reads their answers back while it fills.'); await pause(3000,tok);
+      cap('New: the profile the quiz built — shape, colour type, style, first looks.'); await pause(2300,tok);
+      await tap('[data-id=profile] .scr-foot .dr-btn',tok);
+      cap('The paywall headline names their plan. The year shows as $1.54 a week.'); await pause(1700,tok);
+      await tap('#planList [data-v=year]',tok); await pause(800,tok); await tap('#planList [data-v=week]',tok); await pause(500,tok);
+      cap('They back out. One monthly offer at your own $24.99, no trial.'); await tap('#payClose',tok); await pause(2300,tok);
+      cap('That is the flow. Use the chips below to jump to any screen.');
+      finger.classList.remove('show'); await pause(2200,tok); stopDemo();
+    }catch(e){}
+  })();
+}
+function stopDemo(){ if(!demo.on) return; demo.tok++; demo.on=false; clearInterval(demo.iv); finger.classList.remove('show','press');
+  document.getElementById('demoCap').classList.add('hidden'); }
+document.getElementById('demoBtn').addEventListener('click',startDemo);
+document.getElementById('demoStop').addEventListener('click',stopDemo);
+phoneIn.addEventListener('pointerdown',function(e){ if(e.isTrusted && demo.on) stopDemo(); });
+</script>
+<script>
+/* ---- the short panel: hypothesis + potential outcome, nothing else ---- */
+var PANEL = {
+splash:{n:5,t:'Ask for tracking after the paywall',
+ hyp:'Try opening on your splash with no system dialog and asking for tracking after the paywall, <b>because today the tracking prompt is the first thing a new install sees, before your logo, your closet or a single question</b>.',
+ kept:'Your closet photo, the D mark, LOG IN and SIGN UP, and the legal line.',
+ out:'CR +10–15%'},
+age:{ctx:true,t:'Dress effortlessly · age',
+ kept:'Untouched — the DRSL wordmark, the 4.4 / 800k pill, “3-minute Quiz” and your four portrait cards. Your next questions (wardrobe, online shopping, surprises, bad buys) follow here unchanged; the prototype skips them for brevity.'},
+shape:{ctx:true,t:'What is your body shape?',
+ kept:'Untouched — your illustrations, the pink shapes and the radio cards, with “I wish I knew” kept. This answer now shows up again on the profile and in the paywall headline.'},
+eye:{ctx:true,t:'What is your eye color?',
+ kept:'Untouched — your six eye photos in your order. Together with hair colour it now decides the colour type on the profile.'},
+hair:{ctx:true,t:'What is your hair color?',
+ kept:'Untouched — your six hair swatches. Go back and change it: the colour type, the swatches and the first looks all change.'},
+style:{ctx:true,t:'What style do you feel drawn to?',
+ kept:'Untouched — your four photo tiles. The choice now appears on the loader, the profile and the paywall.'},
+wear:{ctx:true,t:'How often do you feel like you have ‘nothing to wear’?',
+ kept:'Untouched — the four options. The answer comes back on the profile and on the offer.'},
+loader:{n:2,t:'Show the style profile the quiz just built',
+ hyp:'Try naming their shape, colours and style while the ring fills, <b>because today the loader shows the same line to everyone who just answered 17 questions</b>.',
+ kept:'Your DRSL wordmark, the ring, “800k users have already tried Dressly” and the review cards. The reviews are verbatim from your website.',
+ out:'CR +10–20%'},
+profile:{n:2,t:'Show the style profile the quiz just built',
+ hyp:'Try one screen between the loader and the paywall that shows their body shape, colour type and style, <b>because your app already turns these answers into a colour type and a body-shape guide, and the quiz never shows it</b>. Change the hair colour and the palette and first looks change with it.',
+ kept:'Your white cards, your illustrations and photos, your black CONTINUE button. The looks and their names are from your website; “30+ looks” is from your paywall.',
+ out:'CR +10–20%'},
+paywall:{n:3,t:'Put their profile in the paywall headline',
+ hyp:'Try “Your Hourglass plan in Warm autumn colors starts here!” with their profile under it, <b>because today the headline is the same for everyone who just answered 17 questions</b>.',
+ out:'CR +15–20%',
+ n2:4, hyp2:'Try “$1.54 / week” and “Save 87%” on the yearly card, <b>because $79.99 sits next to $11.99 a week and nobody does the ×52 in their head</b>. At $11.99 a week, a year costs $623.48.',
+ out2:'ARPU +10–15%',
+ kept:'Your dark screen, D icon, rating pill, four feature lines, Restore, the yellow-ringed plan cards, the “3d free trial” badge and START MY FREE TRIAL. The back arrow now opens the offer.'},
+offer:{n:1,t:'Catch the “not now” with your monthly plan',
+ hyp:'Try one monthly offer with no trial when someone backs out of the paywall, <b>because your App Store already lists a $24.99 monthly plan and the flow never shows it</b>. Weekly at $11.99 comes to $51.96 a month.',
+ kept:'Your quiz cards, the black selected state and the black pill button. No countdown and no invented discount — $24.99, $34.99 and $11.99 are all on your App Store listing.',
+ out:'ARPU +10–15%'}
+};
+function outBlock(lab,val){ return '<div class="pn-out"><div class="lab">'+lab+'</div><div class="v">'+val+'</div></div>'; }
+function paintPanel(){
+  var d=PANEL[cur]; if(!d) return; var h='';
+  if(d.ctx){
+    h += '<div class="pn-n ctx">Context · no change proposed</div><h3 class="pn-t">'+d.t+'</h3><div class="pn-kept">'+d.kept+'</div>';
+  } else {
+    h += '<div class="pn-n">Idea '+d.n+' of 5</div><h3 class="pn-t">'+d.t+'</h3><p class="pn-hyp">'+d.hyp+'</p>'
+       + outBlock('Potential outcome · based on Adapty data', d.out);
+    if(d.hyp2){
+      h += '<div class="pn-sep"></div><div class="pn-n">Idea '+d.n2+' of 5</div><h3 class="pn-t">Show the year as $1.54 a week</h3>'
+         + '<p class="pn-hyp">'+d.hyp2+'</p>' + outBlock('Potential outcome · based on Adapty data', d.out2);
+    }
+    h += '<div class="pn-kept"><b>Your design, unchanged.</b> '+d.kept+'</div>';
+  }
+  h += '<div class="pn-foot">Ranges are Adapty’s expected effect from tests across 30,000+ subscription apps — not measured lift for Dressly. Prices, ratings, quotes and feature lines come from your own published material; prices as listed on the US App Store.</div>';
+  document.getElementById('panel').innerHTML = h;
+}
+function showView(v){
+  if(v!=='proto') stopDemo();
+  document.querySelectorAll('.view').forEach(function(x){ x.classList.remove('on'); });
+  document.getElementById('view-'+v).classList.add('on');
+  document.querySelectorAll('.nav-links button[data-view]').forEach(function(b){ b.classList.toggle('on', b.dataset.view===v); });
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('[data-view]').forEach(function(b){ b.addEventListener('click',function(){ showView(b.dataset.view); }); });
+document.querySelectorAll('.idea[data-jump]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); jump(b.dataset.jump); }); });
+document.querySelectorAll('[data-demo]').forEach(function(b){ b.addEventListener('click',function(){ showView('proto'); startDemo(); }); });
+
+buildAll();
+scr.splash.classList.add('is-active');
+syncScreen(); chrome(); paintChips(); paintPanel();
+if(/[?&]open=proto/.test(location.search)) showView('proto');
+</script>
+</body>
+</html>
